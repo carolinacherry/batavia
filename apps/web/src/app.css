@@ -1,0 +1,82 @@
+/* Page defaults only. Every value is an Arc token from foundation.css. */
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  letter-spacing: var(--tracking-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+
+/* Depth and meaningful color, as in Gmail: a soft cool canvas with white panes on it, a tinted selection, and color
+   only where it carries meaning (star, unread). Hue 250 is blue-grey; violet starts near 290, so it never reads purple. */
+:root {
+  --canvas: oklch(97.2% .007 250);
+  --pane: var(--surface);
+  --select: oklch(92.6% .032 250);
+  --compose: oklch(88.6% .055 250);
+  --select-soft: oklch(95.6% .02 250);
+  --unread: oklch(54% .16 250);
+  --star: oklch(79% .16 80);
+}
+:root[data-theme="dark"] {
+  --canvas: oklch(15.5% .004 250);
+  --pane: oklch(20% .003 250);
+  --select: oklch(30% .035 250);
+  --compose: oklch(35% .055 250);
+  --select-soft: oklch(25% .022 250);
+  --unread: oklch(74% .12 250);
+  --star: oklch(82% .15 80);
+}
+a { color: inherit; }
+
+/* Safe areas: with viewport-fit=cover, keep content clear of the home indicator and any side insets, per edge. */
+.shell { box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+/* Drawers are fixed to the viewport, outside the shell padding, so they pad their own edges. */
+[role="dialog"][data-side] { box-sizing: border-box; padding-bottom: env(safe-area-inset-bottom); }
+[role="dialog"][data-side="left"] { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); }
+[role="dialog"][data-side="right"] { padding-top: env(safe-area-inset-top); padding-right: env(safe-area-inset-right); }
+/* Short landscape (folded Duo outer landscape is 368px tall): tighten the chrome so content keeps most of the height.
+   Controls keep their 44px touch targets; only spacing and the repeated search label shrink. */
+@media (max-height: 480px) {
+  .shell[data-mobile] > header { padding-block: var(--space-1); }
+}
+
+/* Theme swap: while the theme changes, nothing transitions, so colors jump straight to the new theme instead of fading through in-between shades. */
+html[data-theme-switching] *, html[data-theme-switching] *::before, html[data-theme-switching] *::after { transition: none !important; }
+
+/* Form controls size border-box, so width: 100% includes their padding and border and never spills past the field. */
+input, textarea, select { box-sizing: border-box; }
+
+/* Tight corners: containers 10px, controls 8px, fully round only for chips, avatars and
+   toggles. Overrides the kit radius tokens at both densities. */
+:root, [data-arc-density="comfortable"] { --radius-control: 8px; --radius-panel: 10px; --radius-surface: 10px; }
+
+/* The formatting bar's named choices, shown in the editor as they will be sent (packages/core outgoing-html maps the same names). */
+[contenteditable] span[data-font="serif"] { font-family: 'Times New Roman', Times, serif; }
+[contenteditable] span[data-font="mono"] { font-family: 'Courier New', Courier, monospace; }
+[contenteditable] span[data-font="wide"] { font-family: 'Arial Black', 'Arial Bold', sans-serif; }
+[contenteditable] span[data-font="narrow"] { font-family: 'Arial Narrow', sans-serif-condensed, sans-serif; }
+[contenteditable] span[data-font="comic"] { font-family: 'Comic Sans MS', 'Comic Sans', cursive; }
+[contenteditable] span[data-font="garamond"] { font-family: Garamond, 'EB Garamond', serif; }
+[contenteditable] span[data-font="georgia"] { font-family: Georgia, serif; }
+[contenteditable] span[data-font="tahoma"] { font-family: Tahoma, Verdana, sans-serif; }
+[contenteditable] span[data-font="trebuchet"] { font-family: 'Trebuchet MS', sans-serif; }
+[contenteditable] span[data-font="verdana"] { font-family: Verdana, Geneva, sans-serif; }
+[contenteditable] span[data-size="small"] { font-size: 12px; }
+[contenteditable] span[data-size="large"] { font-size: 18px; }
+[contenteditable] span[data-size="huge"] { font-size: 24px; }
+[contenteditable] span[data-color="gray"] { color: #5f6368; }
+[contenteditable] span[data-color="red"] { color: #d93025; }
+[contenteditable] span[data-color="orange"] { color: #e37400; }
+[contenteditable] span[data-color="green"] { color: #188038; }
+[contenteditable] span[data-color="blue"] { color: #1a73e8; }
+
+/* Links read as links while writing, as they will in the recipient's mail; clicking one edits it (FormatBar). */
+[contenteditable] a[href] { color: #1a73e8; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+:root[data-theme="dark"] [contenteditable] a[href] { color: #8ab4f8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) [contenteditable] a[href] { color: #8ab4f8; } }

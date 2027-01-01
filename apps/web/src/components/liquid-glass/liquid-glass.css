@@ -1,0 +1,70 @@
+/* The Tailwind utilities the vendored Liquid Glass action button uses, as plain CSS scoped to the button.
+   The app has no Tailwind; this keeps the vendored files untouched. Two deliberate changes for uiarc:
+   font-semibold is 500 (uiarc allows 400 and 500 only) and the focus ring is the app's neutral outline, not blue. */
+:where([data-glass-host], [data-glass-host] *).-m-4 { margin:-1rem; }
+:where([data-glass-host], [data-glass-host] *).absolute { position:absolute; }
+:where([data-glass-host], [data-glass-host] *).relative { position:relative; }
+:where([data-glass-host], [data-glass-host] *).block { display:block; }
+:where([data-glass-host], [data-glass-host] *).flex { display:flex; }
+:where([data-glass-host], [data-glass-host] *).grid { display:grid; }
+:where([data-glass-host], [data-glass-host] *).inline-flex { display:inline-flex; }
+:where([data-glass-host], [data-glass-host] *).bg-current { background-color:currentColor; }
+:where([data-glass-host], [data-glass-host] *).box-content { box-sizing:content-box; }
+:where([data-glass-host], [data-glass-host] *).col-start-1 { grid-column-start:1; }
+:where([data-glass-host], [data-glass-host] *).row-start-1 { grid-row-start:1; }
+:where([data-glass-host], [data-glass-host] *).cursor-pointer { cursor:pointer; }
+:where([data-glass-host], [data-glass-host] *).font-semibold { font-weight:500; }
+:where([data-glass-host], [data-glass-host] *).h-8 { height:2rem; }
+:where([data-glass-host], [data-glass-host] *).h-10 { height:2.5rem; }
+:where([data-glass-host], [data-glass-host] *).h-12 { height:3rem; }
+:where([data-glass-host], [data-glass-host] *).inset-y-2 { top:.5rem;bottom:.5rem; }
+:where([data-glass-host], [data-glass-host] *).invisible { visibility:hidden; }
+:where([data-glass-host], [data-glass-host] *).items-center { align-items:center; }
+:where([data-glass-host], [data-glass-host] *).justify-center { justify-content:center; }
+:where([data-glass-host], [data-glass-host] *).justify-self-start { justify-self:start; }
+:where([data-glass-host], [data-glass-host] *).opacity-20 { opacity:.2; }
+:where([data-glass-host], [data-glass-host] *).outline-none { outline:2px solid transparent;outline-offset:2px; }
+:where([data-glass-host], [data-glass-host] *).overflow-hidden { overflow:hidden; }
+:where([data-glass-host], [data-glass-host] *).p-4 { padding:1rem; }
+:where([data-glass-host], [data-glass-host] *).pl-4 { padding-left:1rem; }
+:where([data-glass-host], [data-glass-host] *).pl-5 { padding-left:1.25rem; }
+:where([data-glass-host], [data-glass-host] *).pl-6 { padding-left:1.5rem; }
+:where([data-glass-host], [data-glass-host] *).px-6 { padding-left:1.5rem;padding-right:1.5rem; }
+:where([data-glass-host], [data-glass-host] *).ps-\[var\(--glass-gap\,0\.5em\)\] { padding-inline-start:var(--glass-gap,0.5em); }
+:where([data-glass-host], [data-glass-host] *).pointer-events-none { pointer-events:none; }
+:where([data-glass-host], [data-glass-host] *).right-0 { right:0; }
+:where([data-glass-host], [data-glass-host] *).top-0 { top:0; }
+:where([data-glass-host], [data-glass-host] *).rounded-full { border-radius: 9999px; }
+:where([data-glass-host], [data-glass-host] *).select-none { user-select:none;-webkit-user-select:none; }
+:where([data-glass-host], [data-glass-host] *).shrink-0 { flex-shrink:0; }
+:where([data-glass-host], [data-glass-host] *).size-8 { width:2rem;height:2rem; }
+:where([data-glass-host], [data-glass-host] *).size-10 { width:2.5rem;height:2.5rem; }
+:where([data-glass-host], [data-glass-host] *).size-12 { width:3rem;height:3rem; }
+:where([data-glass-host], [data-glass-host] *).sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0; }
+:where([data-glass-host], [data-glass-host] *).text-\[13px\] { font-size:13px; }
+:where([data-glass-host], [data-glass-host] *).text-\[15px\] { font-size:15px; }
+:where([data-glass-host], [data-glass-host] *).text-sm { font-size:.875rem;line-height:1.25rem; }
+:where([data-glass-host], [data-glass-host] *).text-white { color:#fff; }
+:where([data-glass-host], [data-glass-host] *).w-max { width:max-content; }
+:where([data-glass-host], [data-glass-host] *).w-px { width:1px; }
+:where([data-glass-host], [data-glass-host] *).w-0 { width:0; }
+:where([data-glass-host], [data-glass-host] *).whitespace-nowrap { white-space:nowrap; }
+:where([data-glass-host], [data-glass-host] *).\[interpolate-size\:numeric-only\] { interpolate-size:numeric-only; }
+:where([data-glass-host], [data-glass-host] *).transition-opacity { transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms; }
+:where([data-glass-host], [data-glass-host] *).transition-\[translate\] { transition-property:translate;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms; }
+:where([data-glass-host], [data-glass-host] *).transition-\[width\] { transition-property:width;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms; }
+:where([data-glass-host], [data-glass-host] *).transition-\[width\,opacity\] { transition-property:width,opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:150ms; }
+:where([data-glass-host], [data-glass-host] *).duration-300 { transition-duration:300ms; }
+:where([data-glass-host], [data-glass-host] *).duration-\[320ms\] { transition-duration:320ms; }
+:where([data-glass-host], [data-glass-host] *).ease-out { transition-timing-function:cubic-bezier(0,0,.2,1); }
+:where([data-glass-host], [data-glass-host] *).ease-\[cubic-bezier\(\.2\,\.8\,\.2\,1\)\] { transition-timing-function:cubic-bezier(.2,.8,.2,1); }
+:where([data-glass-host], [data-glass-host] *).ease-\[cubic-bezier\(0\.4\,0\,0\.6\,1\)\] { transition-timing-function:cubic-bezier(0.4,0,0.6,1); }
+:where([data-glass-host], [data-glass-host] *).\[\&_svg\]\:shrink-0 svg { flex-shrink:0; }
+:where([data-glass-host], [data-glass-host] *).\[\&_svg\]\:size-3\.5 svg { width:.875rem;height:.875rem; }
+:where([data-glass-host], [data-glass-host] *).\[\&_svg\]\:size-4 svg { width:1rem;height:1rem; }
+:where([data-glass-host], [data-glass-host] *).\[\&_svg\]\:size-\[18px\] svg { width:18px;height:18px; }
+:where([data-glass-host], [data-glass-host] *).aria-disabled\:cursor-default[aria-disabled="true"] { cursor: default; }
+:where([data-glass-host], [data-glass-host] *).disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+:where([data-glass-host], [data-glass-host] *).disabled\:opacity-40:disabled { opacity: .4; }
+:where([data-glass-host], [data-glass-host] *).focus-visible\:ring-2:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { :where([data-glass-host], [data-glass-host] *).motion-reduce\:transition-none { transition-property: none; } }

@@ -1,0 +1,19 @@
+/* The reel's Tailwind classes as plain CSS, on the app's tokens so it follows light and dark. */
+.root { position: relative; display: inline-flex; user-select: none; }
+.band { position: absolute; inset-inline: 0; z-index: 1; border-radius: 10px; background: color-mix(in oklab, var(--foreground) 7%, transparent); pointer-events: none; }
+.hidden { display: none; }
+.wheel { position: relative; padding-inline: 8px; font-size: 18px; font-variant-numeric: tabular-nums; cursor: grab; touch-action: none; }
+[data-dragging] .wheel { cursor: grabbing; }
+[data-disabled] .wheel { cursor: default; opacity: .5; }
+.sizer { visibility: hidden; display: grid; font-weight: 500; }
+.sizerItem { grid-column-start: 1; grid-row-start: 1; white-space: nowrap; }
+.track { position: absolute; inset: 0 8px; z-index: 0; color: var(--text-muted); pointer-events: none; }
+.lens { position: absolute; inset-inline: 8px; z-index: 2; overflow: hidden; color: var(--foreground); font-weight: 500; pointer-events: none; }
+[data-reel-intro] .track, [data-reel-intro] .lens { opacity: 0; }
+[data-invalid] .lens { color: #d93025; }
+.input { position: absolute; inset: 0; z-index: 3; box-sizing: border-box; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; box-shadow: none; font: inherit; appearance: none; border-radius: 10px; background: transparent; color: transparent; caret-color: transparent; outline: none !important; cursor: inherit; }
+.input::selection { background: transparent; }
+.input[data-pressed] { opacity: 0; }
+.input:focus-visible:not([data-pressed]) { box-shadow: 0 0 0 2px var(--foreground); }
+.row { position: relative; isolation: isolate; display: flex; }
+.item { position: absolute; inset-inline: 0; top: 50%; text-align: center; white-space: nowrap; will-change: transform; }

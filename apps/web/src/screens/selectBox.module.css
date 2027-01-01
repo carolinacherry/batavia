@@ -1,0 +1,8 @@
+/* The row checkbox (SelectBox.tsx). Rows leave 40px on the left for it; it sits 12px in. */
+.check { position: absolute; top: 14px; left: 12px; z-index: 1; display: grid; place-items: center; width: 17px; height: 17px; padding: 0; border: 1.5px solid color-mix(in oklab, var(--foreground) 32%, transparent); border-radius: calc(var(--radius-control) - 4px); background: var(--pane); color: var(--pane); opacity: 0; cursor: pointer; transition: opacity .12s ease, background-color .12s ease; }
+/* Shown on the row's hover, while anything is picked, and on keyboard focus. */
+[data-selectable]:hover .check, [data-selecting] .check, .check:focus-visible { opacity: 1; }
+.check[data-checked] { border-color: var(--foreground); background: var(--foreground); }
+.check:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+/* The header's select-all box: always shown. Rows place the box 12px in and headers pad 16px, so it steps back to the same column. */
+.inline { position: static; opacity: 1; margin-left: calc(12px - var(--space-4)); }

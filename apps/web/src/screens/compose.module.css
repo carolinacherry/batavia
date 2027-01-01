@@ -1,0 +1,70 @@
+/* Windows dock bottom right like Gmail's compose, newest on the right; the app behind stays live, so there is no backdrop. */
+.dock { position: fixed; right: var(--space-6); bottom: 0; z-index: 40; display: flex; justify-content: flex-end; align-items: flex-end; gap: var(--space-3); max-width: calc(100vw - var(--space-6)); pointer-events: none; }
+.window {
+  position: relative; flex: none; pointer-events: auto;
+  display: flex; flex-direction: column;
+  width: min(560px, calc(100vw - 2 * var(--space-4))); height: min(540px, calc(100dvh - var(--space-8)));
+  overflow: hidden; border: 1px solid var(--border); border-bottom: 0; border-radius: 10px 10px 0 0;
+  background: var(--surface); box-shadow: 0 16px 48px rgb(0 0 0 / .2);
+}
+.window[data-size="minimized"] { width: 300px; height: auto; }
+.window[data-size="full"] { position: fixed; right: 50%; bottom: 50%; z-index: 1; width: min(960px, calc(100vw - 2 * var(--space-8))); height: min(760px, calc(100dvh - 2 * var(--space-8))); border-bottom: 1px solid var(--border); border-radius: 10px; transform: translate(50%, 50%); }
+
+.bar { display: flex; align-items: center; gap: 2px; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); background: var(--surface-muted); }
+.barTitle { flex: 1; min-width: 0; padding: 0; overflow: hidden; border: 0; background: none; color: var(--foreground); font: inherit; font-size: var(--text-sm); font-weight: 500; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.barButton { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 0; border-radius: 6px; background: none; color: var(--text-muted); cursor: pointer; }
+.barButton:hover { background: color-mix(in oklab, var(--foreground) 8%, transparent); color: var(--foreground); }
+
+.form { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 0 var(--space-4) var(--space-3); }
+/* Gmail-style rows with hairlines between them, so each field reads as its own line. */
+.row { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; border-bottom: 1px solid color-mix(in oklab, var(--foreground) 9%, transparent); }
+.rowLabel { color: var(--text-muted); font-size: var(--text-sm); }
+.field { flex: 1; min-width: 0; padding: var(--space-2) 0; border: 0; background: transparent; color: var(--foreground); font: inherit; font-size: var(--text-sm); outline: none; }
+.field::placeholder { color: var(--text-muted); }
+/* If the browser autofills a recipient anyway, its tint never shows: the background change waits out the session. */
+.field:autofill, .field:-webkit-autofill { -webkit-text-fill-color: var(--foreground); transition: background-color 0s 600000s; }
+.rowLinks { display: flex; gap: var(--space-3); }
+.link { padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.link:hover { color: var(--foreground); }
+.body { flex: 1; min-height: 0; padding: var(--space-3) 0; border: 0; background: transparent; color: var(--foreground); font: inherit; font-size: var(--text-sm); line-height: 1.6; outline: none; resize: none; }
+.note { margin: 0 0 var(--space-2); color: var(--text-secondary); font-size: var(--text-sm); }
+.error { margin: 0 0 var(--space-2); color: var(--danger); font-size: var(--text-sm); }
+.actions { display: flex; align-items: center; gap: var(--space-3); }
+/* The editor's wrapper only listens for typing; it fills the space the editor did. */
+.bodyWrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.bodyWrap > * { flex: 1; min-height: 0; }
+/* The editor scrolls inside its space: a forward or a long reply would otherwise run under the toolbar and Send. */
+.bodyWrap > * { overflow-y: auto; overscroll-behavior: contain; }
+.saved { margin-right: var(--space-2); color: var(--text-secondary); }
+.saved[data-state="failed"], .saved[data-state="unreachable"] { color: var(--danger, #d93025); }
+.from { flex: 1; min-width: 0; overflow: hidden; color: var(--text-muted); font-size: var(--text-xs); text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  /* One window fits a phone: opening another saves the one before it to Drafts (ComposeDock makes room). */
+  .dock { right: 0; }
+  .window, .window[data-size="full"] { position: fixed; right: 0; bottom: 0; width: 100vw; height: min(88dvh, 680px); border-radius: 10px 10px 0 0; transform: none; }
+  .window[data-size="minimized"] { width: 100vw; }
+}
+
+/* Attached files: flat chips with a tonal fill; the window tints while files are dragged over it. */
+.files { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.file { display: inline-flex; align-items: center; gap: var(--space-2); max-width: 260px; height: 30px; padding: 0 4px 0 var(--space-3); border-radius: 8px; background: color-mix(in oklab, var(--foreground) 6%, transparent); font-size: calc(var(--text-sm) - 1px); }
+.file svg { flex: none; color: var(--text-muted); }
+.file[data-error] { color: var(--danger, oklch(55% .18 25)); }
+.fileName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fileSize { flex: none; color: var(--text-muted); }
+.fileRemove { display: grid; width: 22px; height: 22px; place-items: center; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text-muted); cursor: pointer; }
+.fileRemove:hover { background: color-mix(in oklab, var(--foreground) 10%, transparent); color: var(--foreground); }
+.spin { animation: compose-spin 1s linear infinite; }
+@keyframes compose-spin { to { transform: rotate(360deg); } }
+.window[data-dragging] { outline: 2px dashed color-mix(in oklab, var(--foreground) 35%, transparent); outline-offset: -6px; }
+
+/* The label chosen in More options, shown quietly beside it until sending. */
+.chosenLabel { padding: 0 8px; border-radius: 999px; background: color-mix(in oklab, var(--foreground) 7%, transparent); color: var(--text-secondary); font-size: calc(var(--text-sm) - 1px); line-height: 22px; white-space: nowrap; }
+/* Recipient suggestions: under the field, a soft raised list with no bright border; the active row gets a quiet fill. */
+.recipient { position: relative; display: flex; flex: 1; min-width: 0; }
+.suggestions { position: absolute; top: calc(100% + 2px); left: 0; z-index: 30; display: grid; gap: 1px; width: min(24rem, 100%); max-height: 16rem; margin: 0; padding: 4px; overflow-y: auto; list-style: none; border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); border-radius: 8px; background: var(--surface-raised); box-shadow: var(--shadow-floating); }
+.suggestion { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; padding: 6px 8px; border-radius: 6px; font-size: var(--text-sm); cursor: pointer; }
+.suggestion[aria-selected="true"] { background: color-mix(in oklab, var(--foreground) 7%, transparent); }
+.suggestionName { flex: none; max-width: 55%; overflow: hidden; color: var(--foreground); text-overflow: ellipsis; white-space: nowrap; }
+.suggestionEmail { min-width: 0; overflow: hidden; color: var(--text-muted); text-overflow: ellipsis; white-space: nowrap; }

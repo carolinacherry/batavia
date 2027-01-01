@@ -1,0 +1,19 @@
+/* Deciding on an agent's proposal where you are (the calendar sheet, the thread): the same hold button and quiet Reject as Approvals. */
+.decision { display: grid; gap: var(--space-4); padding-top: var(--space-2); }
+.decisionActions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.rejectForm { display: grid; gap: var(--space-3); }
+.rejectForm .decisionActions { justify-content: flex-end; }
+.rejectForm textarea { border-color: transparent; background: color-mix(in oklab, var(--surface-muted), var(--background) 35%); }
+.rejectForm textarea:focus-visible { border-color: var(--border-strong); box-shadow: none; }
+.flags { margin: 0; padding-left: var(--space-4); }
+.note { display: grid; gap: var(--space-1); margin: 0; color: var(--foreground); font-size: var(--text-sm); }
+.fullProposal { justify-self: start; color: var(--text-muted); font-size: var(--text-sm); text-decoration: none; }
+.fullProposal:hover { color: var(--foreground); text-decoration: underline; }
+.rejectButton {
+  display: inline-flex; height: 36px; align-items: center; gap: 8px; padding: 0 14px; border: 0; border-radius: 8px;
+  background: color-mix(in oklab, var(--danger) 16%, var(--surface)); color: color-mix(in oklab, var(--danger) 80%, var(--foreground));
+  font: inherit; font-size: var(--text-sm); font-weight: 500; cursor: pointer; transition: background-color var(--duration-fast) var(--ease-standard);
+}
+@media (hover: hover) and (pointer: fine) { .rejectButton:hover:not(:disabled) { background: color-mix(in oklab, var(--danger) 24%, var(--surface)); } }
+.rejectButton:disabled { opacity: .6; cursor: default; }
+.muted { color: var(--text-muted); }

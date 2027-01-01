@@ -1,0 +1,21 @@
+/* The Tips window: a tonal setting well, a list with hairlines between rows, and the tour restart at the foot. No rings inside the card. */
+.dialog { width: min(500px, calc(100vw - 24px)); }
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 12px 12px 14px; border-radius: 9px; background: var(--surface-muted); }
+.name { margin: 0; font-size: var(--text-sm); font-weight: 500; }
+.hint { margin: 2px 0 0; color: var(--text-muted); font-size: var(--text-xs); }
+.list { margin: 6px -8px 0; padding: 0; list-style: none; }
+.row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; align-items: center; column-gap: 12px; padding: 10px 12px; border-radius: 8px; }
+.row + .row { box-shadow: inset 0 1px 0 var(--border-subtle); }
+.icon { color: var(--text-secondary); }
+.text { min-width: 0; }
+.seen { color: var(--text-muted); font-size: var(--text-xs); }
+.show { height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--surface-muted); color: var(--foreground); font: 500 var(--text-xs) var(--font-body); cursor: pointer; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px -24px -24px; padding: 12px 24px 16px; border-top: 1px solid var(--border-subtle); }
+.foot .hint { margin: 0; }
+.again { padding: 0; border: 0; background: none; color: var(--foreground); font: 500 var(--text-sm) var(--font-body); cursor: pointer; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .row:hover { background: var(--fill-selected); box-shadow: none; }
+  .row:hover + .row { box-shadow: none; }
+  .show:hover { background: color-mix(in oklab, var(--foreground) 12%, transparent); }
+  .again:hover { text-decoration: underline; text-underline-offset: 3px; }
+}

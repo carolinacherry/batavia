@@ -1,0 +1,22 @@
+{
+  "name": "@batavia/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./recurrence": "./src/recurrence.ts",
+    "./timezone": "./src/timezone.ts",
+    "./when": "./src/when.ts",
+    "./filters": "./src/filters.ts",
+    "./brand": "./src/brand.ts",
+    "./agent-limits": "./src/agent-limits.ts",
+    "./access-token": "./src/access-token.ts",
+    "./quote": "./src/quote.ts",
+    "./search-query": "./src/search-query.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "build": "tsc --noEmit -p ."
+  },
+  "dependencies": {}
+}

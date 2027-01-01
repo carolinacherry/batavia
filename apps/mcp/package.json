@@ -1,0 +1,21 @@
+{
+  "name": "@batavia/mcp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/http.ts",
+    "start": "node dist/http.js",
+    "stdio": "node dist/stdio.js",
+    "typecheck": "tsc --noEmit -p .",
+    "build": "tsc --noEmit -p . && esbuild src/stdio.ts src/http.ts --bundle --platform=node --target=node22 --format=esm --outdir=dist --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "seed:stalwart": "tsx scripts/seed-stalwart.ts",
+    "test:providers": "tsx --test scripts/provider-contract.ts"
+  },
+  "dependencies": {
+    "@batavia/core": "workspace:*",
+    "@batavia/providers": "workspace:*",
+    "@batavia/store": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}

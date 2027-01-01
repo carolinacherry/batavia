@@ -1,0 +1,73 @@
+.page { display: grid; grid-template-columns: minmax(0, 1fr) 320px; height: 100%; min-height: 0; }
+.page[data-mobile] { grid-template-columns: minmax(0, 1fr); }
+.pad { padding: var(--space-8); }
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); padding: var(--space-8) var(--space-8) var(--space-4); border-bottom: 1px solid var(--border-subtle); }
+.heading { display: grid; gap: var(--space-1); min-width: 0; }
+.title { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 500; letter-spacing: var(--tracking-display); line-height: var(--leading-display); }
+.topic { color: var(--text-secondary); font-size: var(--text-sm); }
+.thread { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 0 var(--space-8) var(--space-4); }
+.thread > * { flex: 1; min-height: 0; }
+/* The divider between the panes draws the line, so the panel has no border of its own. */
+.side { display: grid; height: 100%; box-sizing: border-box; align-content: start; gap: var(--space-10); padding: var(--space-8) var(--space-4); overflow-y: auto; }
+.panels { height: 100%; }
+.main { height: 100%; }
+.block { display: grid; gap: var(--space-3); }
+.blockHeading { color: var(--text-secondary); font-size: var(--text-sm); font-weight: 500; }
+/* A linked draft under an agent's message: a tonal card, no ring, the whole card is the link. */
+.drafts { display: grid; gap: 4px; margin-top: 2px; }
+.draft {
+  display: flex; width: min(26rem, 72vw); align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px;
+  background: var(--surface-muted); color: var(--foreground); text-decoration: none; transition: background-color var(--duration-fast) var(--ease-standard);
+}
+@media (hover: hover) and (pointer: fine) { .draft:hover { background: color-mix(in oklab, var(--surface-muted), var(--foreground) 6%); } }
+.draft:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 2px; }
+.draftIcon { display: grid; flex: none; color: var(--text-secondary); }
+.draftText { display: grid; min-width: 0; flex: 1; }
+.draftTitle { overflow: hidden; font-size: var(--text-sm); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.draftMeta { overflow: hidden; color: var(--text-muted); font-size: var(--text-xs); text-overflow: ellipsis; white-space: nowrap; }
+.draft[data-state="pending"] .draftState { color: var(--text-secondary); font-weight: 500; }
+.draft[data-state="executed"] .draftState { color: oklch(68% 0.12 155); }
+.draft[data-state="rejected"] .draftState, .draft[data-state="failed"] .draftState { color: oklch(68% 0.14 28); }
+.draftAction { display: inline-flex; flex: none; align-items: center; gap: 2px; color: var(--text-secondary); font-size: var(--text-xs); font-weight: 500; }
+.blockTop { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.manage { padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.manage:hover { color: var(--foreground); }
+/* The avatar stack as a button: no box of its own, just a soft fill on hover. */
+.people { display: inline-flex; padding: 2px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; }
+.people:disabled { cursor: default; }
+@media (hover: hover) and (pointer: fine) { .people:not(:disabled):hover { background: var(--surface-muted); } }
+.people:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 2px; }
+.muted { color: var(--text-muted); font-size: var(--text-sm); }
+.list { display: grid; margin: 0; padding: 0; list-style: none; }
+.item { display: grid; gap: var(--space-1); padding-block: var(--space-3); border-bottom: 1px solid var(--border-subtle); }
+.item:first-child { padding-top: 0; }
+.item:last-child { border-bottom: 0; }
+.itemTitle { font-size: var(--text-sm); font-weight: 500; }
+.itemActions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-1); }
+.member { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); padding-block: var(--space-2); }
+.member > :first-child { grid-row: span 3; }
+/* Whether the agent's program is running: a green dot while it has called in the last ten minutes. */
+.presence { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: var(--text-xs); }
+.presence::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); }
+.presence[data-on]::before { background: var(--success); }
+.member > .muted { font-size: var(--text-xs); }
+@media (max-width: 760px) {
+  .header { padding: var(--space-5) var(--space-4) var(--space-3); }
+  .thread { padding: 0 var(--space-3) var(--space-3); }
+}
+@media (max-height: 480px) {
+  .header { padding-block: var(--space-2); }
+  .title { font-size: var(--text-xl); }
+}
+.headerActions { display: flex; align-items: center; gap: var(--space-3); }
+.archived { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin: 0 var(--space-6) var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-panel); background: var(--surface-muted); color: var(--text-secondary); font-size: var(--text-sm); }
+.archived p { margin: 0; }
+.archived b { color: var(--foreground); font-weight: 500; }
+.archivedActions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.archivePage { max-width: 760px; padding: var(--space-8) var(--space-6); }
+.archiveList { display: grid; gap: 2px; margin: var(--space-5) 0 0; padding: 0; list-style: none; }
+.archiveRow { display: grid; gap: 2px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-panel); color: inherit; text-decoration: none; }
+.archiveRow:hover { background: var(--surface-muted); }
+.archiveName { font-size: var(--text-base); font-weight: 500; }
+.archiveMeta { color: var(--text-secondary); font-size: var(--text-sm); }

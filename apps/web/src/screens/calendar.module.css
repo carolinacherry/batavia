@@ -1,0 +1,251 @@
+.page { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); padding: var(--space-8) var(--space-8) var(--space-4); border-bottom: 1px solid var(--border-subtle); }
+.heading { display: grid; gap: var(--space-1); }
+.title { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 500; letter-spacing: var(--tracking-display); line-height: var(--leading-display); }
+.range { color: var(--text-secondary); font-size: var(--text-sm); }
+.tools { display: flex; align-items: center; gap: var(--space-1); }
+.layout { display: grid; grid-template-columns: 296px minmax(0, 1fr); flex: 1; min-height: 0; }
+.side { display: grid; align-content: start; gap: var(--space-8); padding: var(--space-6) var(--space-4); border-right: 1px solid var(--border); overflow-y: auto; }
+.sideSection { display: grid; gap: var(--space-3); }
+.sideHeading { color: var(--text-secondary); font-size: var(--text-sm); font-weight: 500; }
+.muted { color: var(--text-muted); font-size: var(--text-sm); }
+.count { margin-left: 8px; color: var(--text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+/* One row per proposal: title, then when and who. No dividers, no button per row; the row is the button. */
+.pendingList { display: grid; gap: 2px; margin: 0 calc(-1 * var(--space-2)); padding: 0; list-style: none; }
+.pendingRow { position: relative; display: grid; width: 100%; gap: 2px; padding: 8px var(--space-2); border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color .15s ease; }
+a.pendingRow { text-decoration: none; }
+.pendingRow:hover { background: var(--fill-quiet); }
+.pendingRow:focus-visible { outline: 2px solid var(--edge-focus); outline-offset: -2px; }
+.pendingTitle { overflow: hidden; font-size: var(--text-sm); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.pendingMeta { overflow: hidden; color: var(--text-muted); font-size: var(--text-xs); text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pendingMore { padding: 6px var(--space-2); border: 0; border-radius: 6px; background: none; color: var(--text-secondary); font: inherit; font-size: var(--text-xs); font-weight: 500; cursor: pointer; }
+.pendingMore:hover { color: var(--foreground); background: var(--fill-quiet); }
+.gridScroll { min-height: 0; }
+.grid { display: grid; grid-template-columns: 64px repeat(var(--days, 7), minmax(112px, 1fr)); grid-template-rows: auto calc(var(--hour) * 11); min-width: 860px; }
+.corner { position: sticky; top: 0; z-index: 2; background: var(--background); border-bottom: 1px solid var(--border); }
+.dayHead { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-3) var(--space-3); border-bottom: 1px solid var(--border); border-left: 1px solid var(--border-subtle); background: var(--background); }
+.dow { color: var(--text-muted); font-size: var(--text-xs); }
+.dom { color: var(--text-secondary); font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
+.dayHead[data-today] .dow, .dayHead[data-today] .dom { color: var(--accent); font-weight: 500; }
+.gutter { position: relative; }
+.hourLabel { position: absolute; right: var(--space-2); transform: translateY(-50%); color: var(--text-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hourLabel:first-child { transform: translateY(2px); }
+.dayCol { position: relative; border-left: 1px solid var(--border-subtle); }
+.hourLine { position: absolute; left: 0; right: 0; border-top: 1px solid var(--border-subtle); }
+.now { position: absolute; left: 0; right: 0; z-index: 1; border-top: 1px solid var(--accent); }
+.event { position: absolute; left: 4px; right: 4px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; overflow: hidden; padding: var(--space-1) var(--space-2); border: 1px solid var(--border); border-radius: calc(var(--radius-control) - 6px); background: var(--surface-muted); color: var(--foreground); font: inherit; text-align: left; cursor: pointer; transition: border-color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard); }
+.event:hover { border-color: var(--border-strong); }
+.event[data-pending] { border-style: dashed; border-color: var(--border-strong); background: var(--background); }
+.event[data-short] { flex-direction: row; align-items: center; gap: var(--space-2); padding-block: 0; }
+.event[data-short] .eventTitle { flex: 0 1 auto; min-width: 0; }
+.event[data-short] .eventTime { flex: none; }
+/* In a narrow column each line stays one line and ends in an ellipsis, as in Google Calendar; the title never shrinks
+   to make room (a column flex item that hides overflow may otherwise be squeezed and cut at the top). */
+.eventTitle { flex: none; overflow: hidden; max-width: 100%; font-size: var(--text-xs); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.eventTime { flex: none; overflow: hidden; max-width: 100%; color: var(--text-secondary); font-size: var(--text-xs); font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.eventTime svg { margin-left: var(--space-1); vertical-align: -2px; }
+/* A block too narrow for "11am – 12pm" shows the start alone, as Google Calendar does; the full range is in its tooltip. */
+.event { container-type: inline-size; }
+.timeStart { display: none; }
+@container (max-width: 96px) { .timeFull { display: none; } .timeStart { display: inline; } }
+.detail { display: grid; gap: var(--space-4); }
+.detailRow { display: flex; align-items: center; gap: var(--space-2); color: var(--foreground); font-size: var(--text-sm); text-decoration: none; overflow-wrap: anywhere; }
+a.detailRow:hover { text-decoration: underline; }
+.people { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.person { display: grid; font-size: var(--text-sm); }
+.person > .muted { font-size: var(--text-xs); }
+@media (max-width: 760px) {
+  .header { padding: var(--space-5) var(--space-4) var(--space-3); }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Phone: a day strip picks the day, and the grid shows one day (or three on wider phones) with no sideways scroll. */
+.phoneBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border-subtle); }
+.strip { display: grid; flex: 1; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-1); max-width: 420px; }
+.stripDay { position: relative; display: grid; justify-items: center; gap: 2px; min-height: 48px; padding: var(--space-1) 0; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--foreground); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background var(--duration-fast) var(--ease-standard); }
+.stripDay:hover { background: var(--surface-muted); }
+.stripDow { color: var(--text-muted); font-size: var(--text-xs); }
+.stripDom { display: grid; width: 28px; height: 28px; place-items: center; border-radius: var(--radius-pill); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.stripDay[data-today] .stripDom { color: var(--accent); font-weight: 500; }
+.stripDay[aria-pressed="true"] .stripDom { background: var(--accent); color: var(--accent-foreground); font-weight: 500; }
+.stripDay[aria-pressed="true"] .stripDow { color: var(--foreground); }
+.grid[data-span="1"], .grid[data-span="3"] { min-width: 0; grid-template-columns: 56px repeat(var(--days), minmax(0, 1fr)); }
+.grid[data-span="1"] .corner, .grid[data-span="1"] .dayHead { display: none; }
+.grid[data-span="1"] { grid-template-rows: calc(var(--hour) * 11 + var(--space-4)); padding-top: var(--space-4); }
+.grid[data-span="1"] .eventTitle { font-size: var(--text-sm); }
+.grid[data-span="1"] .event { padding: var(--space-2) var(--space-3); }
+@media (max-height: 480px) {
+  .header { padding-block: var(--space-2); }
+  .phoneBar { padding-block: var(--space-1); }
+  .stripDay { min-height: 44px; }
+  .header h1 { font-size: var(--text-xl); }
+}
+/* Short events stay short on the time grid; on touch screens their tap area grows to 44px without moving anything. */
+@media (pointer: coarse) { .event::after { position: absolute; inset: min(0px, calc((100% - 44px) / 2)) 0; content: ""; } }
+
+/* New event: the solid action of the page, beside Today and the arrows. */
+.newEvent { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 10px; border: 0; border-radius: calc(var(--radius-control) - 2px); background: var(--fill-selected); color: var(--foreground); font: inherit; font-size: var(--text-sm); font-weight: 500; cursor: pointer; }
+.newEvent:hover { background: var(--fill-hover); }
+.newEvent:active { transform: scale(.97); }
+/* Empty time is clickable, as in Google Calendar. */
+.dayCol { cursor: pointer; }
+.eventDialog { width: min(460px, calc(100vw - 2 * var(--space-4))); }
+.eventForm { display: grid; gap: var(--space-3); }
+/* The title is the first thing you type: large, no box, like Google Calendar. */
+.eventName { width: 100%; height: 40px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--border-subtle); background: none; color: var(--foreground); font: inherit; font-size: 20px; font-weight: 500; outline: none; }
+.eventName:focus { border-bottom-color: var(--edge-focus); }
+.eventName::placeholder { color: var(--text-muted); }
+/* Rows: a bare icon and a borderless field that fills on hover and focus. No boxes inside the dialog. */
+.eventRow { display: flex; align-items: center; gap: var(--space-3); min-height: 34px; color: var(--text-secondary); }
+.eventRow[data-top] { align-items: flex-start; }
+.eventRow[data-top] > svg { margin-top: 8px; }
+.eventRow > svg { flex: none; }
+.eventLength :global(button) { height: 28px; min-height: 28px; padding-inline: 8px; border: 0; border-radius: 6px; background: color-mix(in oklab, var(--foreground) 6%, transparent); color: var(--foreground); font-size: var(--text-sm); }
+.eventLength :global(button):hover { background: color-mix(in oklab, var(--foreground) 10%, transparent); }
+.eventField { flex: 1; min-width: 0; padding: 7px 8px; border: 0; border-radius: 6px; background: none; color: var(--foreground); font: inherit; font-size: var(--text-sm); outline: none; resize: none; }
+.eventField:hover, .eventField:focus { background: color-mix(in oklab, var(--foreground) 5%, transparent); }
+.eventField::placeholder { color: var(--text-muted); }
+.eventError { margin: 0; color: var(--danger, #d93025); font-size: var(--text-sm); }
+
+/* Quick picks under the reel: tinted glass pills (no purple; blue takes the demo's third colour). */
+.quickPicks { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.quickPick { color: #fff; }
+.quickPick[data-tone="orange"] { background: #e8742a; }
+.quickPick[data-tone="ink"] { background: #0b0b0c; }
+.quickPick[data-tone="blue"] { background: #1a73e8; }
+
+/* The whole day scrolls; the grid opens at the morning. */
+.grid { grid-template-rows: auto calc(var(--hour) * 24); }
+.grid[data-all-day] { grid-template-rows: auto auto calc(var(--hour) * 24); }
+.allDayLabel { display: flex; align-items: center; justify-content: flex-end; padding-right: var(--space-2); border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: var(--text-xs); }
+.allDayCell { display: grid; align-content: start; gap: 2px; padding: 4px; border-bottom: 1px solid var(--border); border-left: 1px solid var(--border-subtle); }
+.allDayEvent { overflow: hidden; height: 22px; padding: 0 var(--space-2); border: 0; border-radius: calc(var(--radius-control) - 4px); background: color-mix(in oklab, var(--foreground) 10%, transparent); color: var(--foreground); font: inherit; font-size: var(--text-xs); font-weight: 500; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.allDayEvent:hover { background: color-mix(in oklab, var(--foreground) 14%, transparent); }
+/* The notes field fills only on hover and focus, like the others. */
+.eventField:not(:hover):not(:focus) { background: none; }
+
+/* Google Calendar's look: solid colour blocks, white text, past events faded; day heads with a small weekday over a big date. */
+.event { --event: #e67c73; border: 0; border-radius: 6px; background: var(--event); color: #fff; padding: 4px 8px; gap: 1px; box-shadow: 0 0 0 1px var(--background); }
+.event:hover { border: 0; filter: brightness(1.05); }
+.event .eventTitle { font-size: 12px; font-weight: 500; }
+.event .eventTime { color: rgb(255 255 255 / .9); font-size: 12px; }
+.event[data-past] { background: color-mix(in oklab, var(--event) 30%, var(--background)); color: color-mix(in oklab, var(--foreground) 55%, var(--event)); }
+.event[data-past] .eventTime { color: inherit; }
+.event[data-pending] { border: 1px dashed var(--event); background: var(--background); color: var(--foreground); }
+.event[data-pending] .eventTime { color: var(--text-secondary); }
+.allDayEvent { background: #e67c73; color: #fff; }
+.allDayEvent:hover { background: #e67c73; filter: brightness(1.05); }
+.dayHead { flex-direction: column; align-items: center; gap: 2px; padding: var(--space-2) 0 var(--space-3); }
+.dow { font-size: var(--text-xs); font-weight: 500; color: var(--text-secondary); }
+.dom { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: var(--foreground); font-size: 24px; font-weight: 400; }
+.dayHead[data-today] .dow { color: #1a73e8; font-weight: 500; }
+.dayHead[data-today] .dom { background: #1a73e8; color: #fff; font-weight: 400; }
+.now { border-top: 2px solid #ea4335; }
+/* The whole week fits, as in Google Calendar: columns shrink to 72px before the grid scrolls sideways. */
+.grid { grid-template-columns: 64px repeat(var(--days, 7), minmax(72px, 1fr)); min-width: calc(64px + var(--days, 7) * 72px); }
+/* The event dialog, laid out like Google Calendar's: a big title, then icon rows. Quiet until touched. */
+.eventDialog { width: min(480px, calc(100vw - 2 * var(--space-4))); }
+.eventForm { gap: var(--space-2); }
+.eventName { height: 48px; margin-bottom: var(--space-2); border-bottom: 2px solid var(--border-subtle); font-size: 22px; font-weight: 400; letter-spacing: -.01em; transition: border-color .15s; }
+.eventName:focus { border-bottom-color: #1a73e8; }
+.eventRow { gap: var(--space-4); min-height: 40px; }
+.eventRow > svg { color: var(--text-secondary); }
+.eventRow[data-top] > svg { margin-top: 10px; }
+.whenBlock { display: grid; flex: 1; min-width: 0; gap: var(--space-1); }
+.whenLine { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; width: 100%; padding: 8px; margin-left: -8px; border: 0; border-radius: 8px; background: none; color: var(--foreground); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.whenLine:hover { background: color-mix(in oklab, var(--foreground) 5%, transparent); }
+.whenTime { font-variant-numeric: tabular-nums; }
+.whenChevron { margin-left: auto; color: var(--text-muted); transition: transform .2s; }
+.whenLine[aria-expanded="true"] .whenChevron { transform: rotate(180deg); }
+.whenMeta { display: flex; align-items: center; gap: var(--space-4); min-height: 32px; color: var(--text-secondary); font-size: var(--text-sm); }
+.whenPicker { display: grid; justify-items: center; gap: var(--space-3); margin: var(--space-2) 0 var(--space-2) -8px; padding: var(--space-3) 0 var(--space-4); border-radius: 10px; background: color-mix(in oklab, var(--foreground) 3%, transparent); animation: whenOpen .22s cubic-bezier(.2,.8,.2,1); }
+@keyframes whenOpen { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .whenPicker { animation: none; } }
+.rowAction { margin-left: -8px; padding: 8px; border: 0; border-radius: 8px; background: none; color: var(--foreground); font: inherit; font-size: 15px; cursor: pointer; }
+.rowAction:hover { background: color-mix(in oklab, var(--foreground) 5%, transparent); }
+.callLine { display: flex; align-items: center; flex: 1; gap: var(--space-2); min-width: 0; }
+.callLink { display: grid; flex: 1; min-width: 0; color: #1a73e8; font-size: 15px; font-weight: 500; text-decoration: none; }
+.callLink span { overflow: hidden; color: var(--text-muted); font-size: var(--text-xs); font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+a.callLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.callRemove { display: grid; width: 30px; height: 30px; place-items: center; border: 0; border-radius: calc(var(--radius-control) - 2px); background: none; color: var(--text-secondary); cursor: pointer; }
+.callRemove:hover { background: color-mix(in oklab, var(--foreground) 7%, transparent); color: var(--foreground); }
+.eventField { margin-left: -8px; padding: 8px; font-size: 15px; }
+:root[data-theme="dark"] .eventName:focus, :root[data-theme="dark"] .callLink { color: #8ab4f8; }
+:root[data-theme="dark"] .eventName:focus { color: var(--foreground); border-bottom-color: #8ab4f8; }
+
+/* Delete sits at the far left of the dialog's actions, away from Save. */
+.dialogDelete { display: inline-flex; align-items: center; gap: 6px; height: 30px; margin-right: auto; padding: 0 10px 0 8px; border: 0; border-radius: calc(var(--radius-control) - 2px); background: none; color: var(--text-secondary); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.dialogDelete:hover:not(:disabled) { background: color-mix(in oklab, #d93025 10%, transparent); color: #d93025; }
+
+.whenMeta { flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+/* Edit or delete recurring event: Google's three choices as radios, then Cancel and OK. */
+.scopeDialog { width: min(380px, calc(100vw - 32px)); }
+.scopeList { display: grid; gap: 2px; margin: var(--space-1) 0 var(--space-5); }
+
+/* Custom repeat, inline under the when row: quiet lines, round day toggles as in Google Calendar. */
+.customRepeat { display: grid; gap: var(--space-3); margin: var(--space-1) 0 var(--space-2) -8px; padding: var(--space-3) var(--space-3) var(--space-4); border-radius: 10px; background: color-mix(in oklab, var(--foreground) 3%, transparent); animation: whenOpen .22s cubic-bezier(.2,.8,.2,1); }
+.customLine { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.customLabel { color: var(--text-secondary); font-size: var(--text-sm); }
+.customNumber { width: 56px; height: 30px; padding: 0 8px; border: 0; border-radius: calc(var(--radius-control) - 2px); background: color-mix(in oklab, var(--foreground) 6%, transparent); color: var(--foreground); font: inherit; font-size: var(--text-sm); font-variant-numeric: tabular-nums; outline: none; }
+.customNumber:focus { box-shadow: 0 0 0 2px color-mix(in oklab, #1a73e8 55%, transparent); }
+.customNumber:disabled { opacity: .45; }
+.weekDays { display: flex; gap: 6px; }
+.weekDay { display: grid; width: 30px; height: 30px; place-items: center; padding: 0; border: 0; border-radius: 999px; background: color-mix(in oklab, var(--foreground) 6%, transparent); color: var(--text-secondary); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; transition: background .15s, color .15s; }
+.weekDay:hover { background: color-mix(in oklab, var(--foreground) 10%, transparent); }
+.weekDay[aria-pressed="true"] { background: #1a73e8; color: #fff; }
+.customEnds { display: grid; gap: var(--space-2); }
+.endsOption { display: flex; align-items: center; gap: var(--space-3); min-height: 32px; color: var(--foreground); font-size: var(--text-sm); }
+.endsOption input[type="radio"] { width: 16px; height: 16px; margin: 0; accent-color: #1a73e8; }
+
+/* With Custom open the dialog widens and the panel splits in two, so nothing has to scroll. */
+.eventDialog.eventDialogWide { width: min(680px, calc(100vw - 2 * var(--space-4))); }
+.customRepeat { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-6); align-items: start; }
+.customMain { display: grid; gap: var(--space-3); }
+.customEnds { padding-left: var(--space-5); border-left: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent); }
+.customMain .customLine:has(.weekDays) { flex-direction: column; align-items: flex-start; }
+@media (max-width: 640px) { .customRepeat { grid-template-columns: 1fr; } .customEnds { padding-left: 0; border-left: 0; } }
+
+.endsDate { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border: 0; border-radius: calc(var(--radius-control) - 2px); background: color-mix(in oklab, var(--foreground) 6%, transparent); color: var(--foreground); font: inherit; font-size: var(--text-sm); font-variant-numeric: tabular-nums; cursor: pointer; }
+.endsDate:hover { background: color-mix(in oklab, var(--foreground) 10%, transparent); }
+.endsDate[data-off] { opacity: .45; pointer-events: none; }
+.endsPop.endsPop { width: 300px; padding: var(--space-2); border-radius: 10px; }
+
+/* Time zone: a quiet button in the when row, a searchable list over the page. */
+.zoneButton { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: color-mix(in oklab, var(--foreground) 6%, transparent); color: var(--foreground); font: inherit; font-size: var(--text-sm); white-space: nowrap; cursor: pointer; }
+.zoneButton:hover { background: color-mix(in oklab, var(--foreground) 10%, transparent); }
+.zonePop.zonePop { width: 320px; padding: var(--space-2); border-radius: 10px; }
+.zoneSearch { box-sizing: border-box; width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: calc(var(--radius-control) - 2px); background: color-mix(in oklab, var(--foreground) 6%, transparent); color: var(--foreground); font: inherit; font-size: var(--text-sm); outline: none; }
+.zoneSearch:focus { box-shadow: 0 0 0 2px color-mix(in oklab, #1a73e8 55%, transparent); }
+.zoneList { display: grid; max-height: 280px; margin-top: var(--space-2); overflow-y: auto; overscroll-behavior: contain; }
+.zoneOption { height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: var(--foreground); font: inherit; font-size: var(--text-sm); text-align: left; white-space: nowrap; cursor: pointer; }
+.zoneOption:hover, .zoneOption:focus-visible { background: color-mix(in oklab, var(--foreground) 7%, transparent); outline: none; }
+.zoneOption[aria-selected="true"] { color: #1a73e8; font-weight: 500; }
+:root[data-theme="dark"] .zoneOption[aria-selected="true"] { color: #8ab4f8; }
+.zoneEmpty { margin: 0; padding: var(--space-3) 10px; color: var(--text-muted); font-size: var(--text-sm); }
+.yourTime { width: 100%; color: var(--text-muted); font-size: var(--text-sm); }
+/* The chevron keeps to the top right while the times wrap onto a second line. */
+.whenLine { position: relative; padding-right: 36px; }
+.whenChevron { position: absolute; top: 12px; right: 8px; margin-left: 0; }
+
+/* Notification rows: number, unit, "before", remove; Add notification under them. */
+.notifyList { display: grid; flex: 1; gap: var(--space-2); }
+.notifyLine { display: flex; align-items: center; gap: var(--space-2); min-height: 32px; }
+.notifyList > .rowAction { justify-self: start; }
+
+/* Guests: an address field, then one line per person with a small mark for their answer, as in Google Calendar. */
+.guests { flex: 1; min-width: 0; display: grid; gap: var(--space-1); }
+.guestList { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.guest { display: flex; align-items: center; gap: var(--space-2); min-height: 30px; padding-left: 8px; }
+.guestMark { --mark: var(--text-muted); flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 999px; background: color-mix(in oklab, var(--mark) 16%, transparent); color: var(--mark); }
+.guestMark[data-status="accepted"] { --mark: #1e8e3e; }
+.guestMark[data-status="declined"] { --mark: #d93025; }
+.guestMark[data-status="tentative"] { --mark: #e37400; }
+.guestName { flex: 1; min-width: 0; overflow: hidden; color: var(--foreground); font-size: var(--text-sm); text-overflow: ellipsis; white-space: nowrap; }
+.guestName small { margin-left: var(--space-2); color: var(--text-muted); font-size: var(--text-xs); }
+.guestError { margin: 0; padding-left: 8px; color: var(--danger, #d93025); font-size: var(--text-xs); }
+
+/* The block being drawn: Google's event colour, lighter, with its range; it never takes clicks. */
+.drawn { position: absolute; left: 4px; right: 4px; z-index: 2; display: flex; flex-direction: column; gap: 1px; overflow: hidden; padding: 3px 8px; border-radius: 6px; background: color-mix(in oklab, #e67c73 82%, var(--background)); box-shadow: 0 0 0 1px var(--background), 0 6px 16px -6px rgb(0 0 0 / .28); color: #fff; font-size: 12px; pointer-events: none; }
+.drawn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drawn span:first-child { font-weight: 500; }
+.dayCol { touch-action: pan-y; user-select: none; }

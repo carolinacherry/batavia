@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 438" width="960" height="438" role="img" aria-label="Mail comes in through Cloudflare to Stalwart on your machine, and Stalwart sends it out through Resend. The app and your agents go through the API, which keeps agent state in SQLite.">
+  <rect x=".5" y=".5" width="959" height="437" rx="14" fill="#161617" stroke="#2a2a2c"/>
+  <path transform="translate(97.4 178) scale(2.3)" fill="#F38020" d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/>
+  <path transform="translate(818.8 194) scale(1.35)" fill="#ededee" d="M14.679 0c4.648 0 7.413 2.765 7.413 6.434s-2.765 6.434-7.413 6.434H12.33L24 24h-8.245l-8.88-8.44c-.636-.588-.93-1.273-.93-1.86 0-.831.587-1.565 1.713-1.883l4.574-1.224c1.737-.465 2.936-1.81 2.936-3.572 0-2.153-1.761-3.4-3.939-3.4H0V0z"/>
+  <rect x="30" y="250" width="190" height="56" rx="9" fill="#222224"/>
+  <text x="125" y="275" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ededee">Cloudflare</text>
+  <text x="125" y="293" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8e8e93">mail in</text>
+  <rect x="740" y="250" width="190" height="56" rx="9" fill="#222224"/>
+  <text x="835" y="275" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ededee">Resend</text>
+  <text x="835" y="293" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8e8e93">mail out</text>
+  <rect x="280.5" y="30.5" width="400" height="296" rx="12" fill="#1b1b1d" stroke="#303033"/>
+  <g fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(300 46)"><rect x="1" y="2" width="16" height="11" rx="1.6"/><path d="M6 16.5h6M9 13v3.5"/></g>
+  <text x="326" y="61" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ffffff">Your machine</text>
+  <path d="M385 132V150M575 132V150M480 232V250" stroke="#5a5a5f" stroke-width="1.5"/>
+  <rect x="300" y="84" width="170" height="48" rx="9" fill="#222224"/>
+  <text x="385" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ededee">App</text>
+  <text x="385" y="123" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8e8e93">you, in the browser</text>
+  <rect x="490" y="84" width="170" height="48" rx="9" fill="#222224"/>
+  <text x="575" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ededee">Agents</text>
+  <text x="575" y="123" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8e8e93">over MCP</text>
+  <rect x="300" y="150" width="360" height="82" rx="9" fill="#2c2c2f"/>
+  <text x="480" y="174" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ededee">API</text>
+  <text x="480" y="192" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8e8e93">propose, policy, approve, execute, audit</text>
+  <rect x="366" y="201" width="228" height="23" rx="6" fill="#1b1b1d"/>
+  <text x="480" y="217" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8e8e93"><tspan font-weight="600" fill="#d0d0d3">SQLite</tspan>  proposals, rooms, audit log</text>
+  <rect x="300" y="250" width="360" height="56" rx="9" fill="#222224"/>
+  <text x="480" y="275" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ededee">Stalwart</text>
+  <text x="480" y="293" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8e8e93">mail and calendar store</text>
+  <path d="M228 278H291" stroke="#5a5a5f" stroke-width="1.5"/><path d="M289 273.5L296 278L289 282.5" fill="none" stroke="#5a5a5f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M664 278H727" stroke="#5a5a5f" stroke-width="1.5"/><path d="M725 273.5L732 278L725 282.5" fill="none" stroke="#5a5a5f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <circle cx="37" cy="330" r="1.6" fill="#6e6e73"/><text x="47" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a9aa0">Email Routing receives mail</text>
+  <circle cx="37" cy="351" r="1.6" fill="#6e6e73"/><text x="47" y="355" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a9aa0">Worker passes it on</text>
+  <circle cx="37" cy="372" r="1.6" fill="#6e6e73"/><text x="47" y="376" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a9aa0">R2 holds it while you're offline</text>
+  <circle cx="37" cy="393" r="1.6" fill="#6e6e73"/><text x="47" y="397" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a9aa0">Tunnel and Access for your phone</text>
+  
+  <circle cx="747" cy="330" r="1.6" fill="#6e6e73"/><text x="757" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a9aa0">Sends as your domain</text>
+  <circle cx="747" cy="351" r="1.6" fill="#6e6e73"/><text x="757" y="355" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a9aa0">Reports bounces</text>
+  <circle cx="747" cy="372" r="1.6" fill="#6e6e73"/><text x="757" y="376" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a9aa0">3,000 emails a month free</text>
+  <text x="480" y="378" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8e8e93">Your own Cloudflare and Resend accounts, on their free plans.</text>
+</svg>

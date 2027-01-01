@@ -1,0 +1,24 @@
+{
+  "name": "batavia",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@10.20.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @batavia/web --filter @batavia/mcp dev",
+    "start": "node scripts/install.mjs",
+    "demo": "node scripts/demo.mjs",
+    "build": "pnpm -r build",
+    "check:ui": "node scripts/test-instance.mjs acceptance.mjs",
+    "check:agents": "node scripts/test-instance.mjs agent-demo.mjs",
+    "check:security": "node scripts/test-instance.mjs security-checks.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3"
+  }
+}

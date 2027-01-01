@@ -1,0 +1,5 @@
+.trigger { display: inline-grid; place-items: center; margin-left: var(--space-2); padding: 2px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--text-muted); vertical-align: middle; cursor: default; transition: color var(--duration-fast) var(--ease-standard); }
+.trigger:hover, .trigger:focus-visible, .trigger[data-hover-card="open"] { color: var(--foreground); }
+.trigger:focus-visible { outline: 1px solid var(--border-strong); outline-offset: 1px; }
+.text { display: grid; gap: var(--space-2); color: var(--text-secondary); font-size: var(--text-sm); font-weight: 400; letter-spacing: var(--tracking-body); line-height: var(--leading-body); text-align: left; }
+.text p { margin: 0; }

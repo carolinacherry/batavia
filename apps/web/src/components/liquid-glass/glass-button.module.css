@@ -1,0 +1,16 @@
+/* GlassButton's Tailwind classes as plain CSS. */
+.host { position: relative; display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; border: 0; font: inherit; font-weight: 600; white-space: nowrap; user-select: none; outline: none; cursor: pointer; }
+.host:focus-visible { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--foreground); }
+.host:disabled, .host[aria-disabled="true"] { cursor: not-allowed; opacity: .4; }
+.host svg { flex-shrink: 0; }
+.pill { border-radius: 999px; }
+.sm { height: 32px; gap: 6px; padding-inline: 16px; font-size: 13px; }
+.sm svg { width: 14px; height: 14px; }
+.md { height: 40px; gap: 8px; padding-inline: 20px; font-size: 14px; }
+.md svg { width: 16px; height: 16px; }
+.lg { height: 48px; gap: 8px; padding-inline: 24px; font-size: 15px; }
+.lg svg { width: 18px; height: 18px; }
+.xl { height: 64px; gap: 10px; padding-inline: 32px; font-size: 18px; }
+.xl svg { width: 20px; height: 20px; }
+/* Clear glass before the glass draws, and without WebGL2. */
+.clear { border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); background: color-mix(in oklab, var(--background) 60%, transparent); color: var(--foreground); backdrop-filter: blur(12px); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }

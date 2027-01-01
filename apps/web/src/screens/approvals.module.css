@@ -1,0 +1,92 @@
+.split { display: grid; grid-template-columns: minmax(320px, 380px) minmax(0, 1fr); height: 100%; min-height: 0; }
+.listPane, .detailPane { display: flex; flex-direction: column; min-height: 0; min-width: 0; height: 100%; }
+.detailPane { position: relative; }
+/* Close, top right of the open proposal on desktop; phones have the back button instead. */
+.close { position: absolute; z-index: 1; top: var(--space-3); right: var(--space-3); }
+.listPane { border-right: 1px solid var(--border); }
+.listHeader { display: grid; gap: var(--space-3); padding: var(--space-8) var(--space-4) var(--space-3); border-bottom: 1px solid var(--border-subtle); }
+/* With the Waiting and Decided tabs last, the header's own bottom border is the rule under them: one line. */
+.listHeader:has(> [data-variant="tabs"]:last-child) { padding-bottom: 0; }
+.listHeader > [data-variant="tabs"]:last-child { box-shadow: none; }
+.title { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 500; letter-spacing: var(--tracking-display); line-height: var(--leading-display); }
+.scroll { flex: 1; min-height: 0; }
+.pad { padding: var(--space-4); }
+.rows { margin: 0; padding: 0; list-style: none; }
+.row { display: grid; gap: 2px; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border-subtle); color: inherit; text-decoration: none; transition: background var(--duration-fast) var(--ease-standard); }
+.row:hover { background: var(--surface-muted); }
+.row[aria-current="true"] { background: var(--accent-subtle); }
+.rowTop { display: flex; align-items: center; gap: var(--space-2); }
+.agent { flex: 1; color: var(--text-secondary); font-size: var(--text-sm); }
+.time { color: var(--text-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.rowTitle { overflow: hidden; font-size: var(--text-sm); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.rowMeta { overflow: hidden; color: var(--text-muted); font-size: var(--text-sm); text-overflow: ellipsis; white-space: nowrap; }
+.marks { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.marks:empty { display: none; }
+/* A grey chip is the colour of a highlighted row, so it darkens there to stay a chip. */
+.rowItem .row[aria-current="true"] .mark, .rowItem[data-selected] .row .mark { --badge-tint: 24%; }
+.empty { display: grid; place-items: center; padding: var(--space-8); }
+.detail { display: grid; gap: var(--space-6); max-width: 760px; padding: var(--space-8); }
+.detailHeader { display: grid; gap: var(--space-2); }
+.byline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.dim { color: var(--text-muted); }
+.detailTitle { font-size: var(--text-xl); font-weight: 500; line-height: var(--leading-body); }
+.source { width: fit-content; color: var(--text-secondary); font-size: var(--text-sm); text-decoration: none; }
+.source:hover { color: var(--foreground); text-decoration: underline; }
+.flags { margin: 0; padding-left: var(--space-4); }
+.rationale { display: grid; gap: var(--space-1); color: var(--foreground); font-size: var(--text-sm); }
+.sheet { border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--surface); overflow: hidden; }
+.field { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--space-3); align-items: baseline; padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--border-subtle); font-size: var(--text-sm); }
+.fieldLabel { color: var(--text-muted); }
+.fieldValue { min-width: 0; overflow-wrap: anywhere; }
+.recipients { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.recipient { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.diffHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-5); color: var(--text-secondary); font-size: var(--text-sm); }
+.legend { display: inline-flex; gap: var(--space-3); color: var(--text-muted); font-size: var(--text-xs); }
+.legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: var(--space-1); border-radius: 2px; }
+.legend [data-kind="add"]::before { background: color-mix(in oklab, var(--success) 35%, transparent); }
+.legend [data-kind="remove"]::before { background: color-mix(in oklab, var(--danger) 35%, transparent); }
+.diff { display: grid; margin: 0; padding: 0 0 var(--space-3); font: inherit; font-size: var(--text-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+.line { display: grid; grid-template-columns: 24px minmax(0, 1fr); padding: 1px var(--space-5) 1px var(--space-2); }
+.line[data-kind="add"] { background: color-mix(in oklab, var(--success) 9%, transparent); }
+.line[data-kind="remove"] { background: color-mix(in oklab, var(--danger) 8%, transparent); color: var(--text-secondary); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--danger) 45%, transparent); }
+.sign { color: var(--text-muted); text-align: center; text-decoration: none; }
+.line[data-kind="add"] .sign { color: var(--success); }
+.line[data-kind="remove"] .sign { color: var(--danger); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.history { display: grid; gap: var(--space-3); padding-top: var(--space-2); }
+.sectionHeading { color: var(--text-secondary); font-size: var(--text-sm); font-weight: 500; }
+.dialogBody { display: grid; gap: var(--space-4); }
+.dialogActions { display: flex; justify-content: flex-end; gap: var(--space-3); }
+@media (max-width: 760px) {
+  .listHeader { padding: var(--space-5) var(--space-4) var(--space-3); }
+  .detail { padding: var(--space-4); }
+  .field { grid-template-columns: 64px minmax(0, 1fr); padding-inline: var(--space-4); }
+}
+/* Wider than the default 440px dialog so the note has room; still inside the viewport with a 16px margin on phones. uiarc Dialog takes this through className. */
+.rejectDialog { width: min(calc(100vw - 2 * var(--space-4)), 560px); }
+/* The note is a tonal well inside the dialog, not a bright box: no border until focus, and then only a soft one. */
+.rejectDialog textarea { border-color: transparent; background: color-mix(in oklab, var(--surface-muted), var(--background) 35%); }
+@media (hover: hover) and (pointer: fine) { .rejectDialog textarea:hover:not(:disabled) { border-color: transparent; background: var(--surface-muted); } }
+.rejectDialog textarea:focus-visible { border-color: var(--border-strong); box-shadow: none; }
+.rejectButton {
+  display: inline-flex; height: 36px; align-items: center; gap: 8px; padding: 0 14px; border: 0; border-radius: 8px;
+  background: color-mix(in oklab, var(--danger) 16%, var(--surface)); color: color-mix(in oklab, var(--danger) 80%, var(--foreground));
+  font: inherit; font-size: var(--text-sm); font-weight: 500; cursor: pointer; transition: background-color var(--duration-fast) var(--ease-standard), transform .1s ease;
+}
+@media (hover: hover) and (pointer: fine) { .rejectButton:hover:not(:disabled) { background: color-mix(in oklab, var(--danger) 24%, var(--surface)); } }
+.rejectButton:active:not(:disabled) { transform: translateY(1px); }
+.rejectButton:disabled { opacity: .6; cursor: default; }
+.rejectButton:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 2px; }
+/* The way back to the thread a proposal was opened from. */
+.back { justify-self: start; max-width: 100%; }
+/* Picking several waiting proposals: rows leave room for the checkbox, as in Inbox. */
+.rowItem { position: relative; }
+.row[data-pick] { padding-left: 40px; }
+.rowItem[data-selected] .row { background: var(--select-soft); }
+.batch { display: grid; gap: var(--space-2); }
+.batchTop { display: flex; align-items: center; gap: var(--space-2); min-height: 36px; }
+.batchCount { flex: 1; margin-left: var(--space-1); color: var(--text-secondary); font-size: var(--text-sm); font-weight: 500; font-variant-numeric: tabular-nums; }
+.batchHold { width: 100%; }
+/* Touch screens have no hover to reveal the box, so pickable rows show it from the start. */
+@media (hover: none) { .rowItem[data-selectable] [role="checkbox"] { opacity: 1; } }

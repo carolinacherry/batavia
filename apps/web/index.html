@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-accent="neutral">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Set the theme before first paint: the one you picked last (saved by App.tsx), otherwise the system's.
+      // data-booting hides the app until its first screen has data and fonts (src/lib/boot.ts).
+      (function () {
+        var t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        try { var saved = JSON.parse(localStorage.getItem("batavia:theme")); if (saved === "light" || saved === "dark") t = saved; } catch (e) {}
+        document.documentElement.dataset.theme = t;
+        document.documentElement.style.colorScheme = t;
+        document.documentElement.setAttribute("data-booting", "");
+        // Welcome and the intro cards are night scenes in either theme, so the page color under them is dark, set here before the
+        // first paint and kept by the scene (src/screens/Scene.tsx) while one is open. On a reload Chrome shows the old page's page color between documents, and white would flash.
+        var seen = false;
+        try { seen = JSON.parse(localStorage.getItem("batavia:onboarding.seen")) === true; } catch (e) {}
+        if (location.hash === "#/welcome" || location.hash.indexOf("#/intro") === 0 || (!location.hash && !seen)) document.documentElement.setAttribute("data-welcome", "");
+      })();
+    </script>
+    <style>
+      /* Until the first screen is complete, paint only the page color: no skeletons, no font swap, no entrance animations.
+         These two colors mirror --background in foundation.css, which has not loaded yet at this point. */
+      html[data-theme="light"] { background: oklch(100% 0 0); }
+      html[data-theme="dark"], html[data-welcome] { background: oklch(19% 0 0); }
+      /* And a dark color scheme: Chrome fills the gap between documents from it, so a light one flashes white on reload.
+         !important wins over the inline color-scheme App.tsx sets from the theme. */
+      html[data-welcome] { color-scheme: dark !important; }
+      /* app.css gives body the theme background at full height, which would cover the dark page color in white while Welcome
+         loads in light mode. */
+      html[data-welcome] body { background: transparent; }
+      /* Opacity, not visibility: hidden content never counts as in view, so scroll-in reveals would only start after the reveal. */
+      html[data-booting] #root { opacity: 0; }
+      /* Entrance animations finish instantly instead of waiting: "animation: none" would only postpone them until the reveal. */
+      html[data-booting] *, html[data-booting] *::before, html[data-booting] *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
+    </style>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Batavia" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="Mail and calendar where your agents work beside you, with every send approved by you." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Batavia</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx" blocking="render"></script>
+  </body>
+</html>

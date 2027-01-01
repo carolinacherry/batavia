@@ -1,0 +1,9 @@
+.toggle { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; padding: 0; overflow: hidden; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--text-xs); text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.toggle:hover, .toggle[data-state="open"] { color: var(--foreground); }
+/* The kit popover drops its bottom padding (it expects a footer); restore it so the last row does not sit on the edge. */
+.details.details { width: min(460px, calc(100vw - 2 * var(--space-4))); max-height: none; padding: var(--space-4) var(--space-5) var(--space-5); border-radius: 10px; overflow: visible; }
+.grid { display: grid; gap: var(--space-2); margin: 0; }
+.row { display: grid; grid-template-columns: 76px 1fr; gap: var(--space-3); font-size: var(--text-sm); }
+.row dt { color: var(--text-muted); text-align: right; }
+.row dd { margin: 0; overflow-wrap: anywhere; }
+.pass { display: inline-flex; align-items: center; gap: 6px; color: var(--success, var(--foreground)); }

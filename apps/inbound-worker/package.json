@@ -1,0 +1,14 @@
+{
+  "name": "@batavia/inbound-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@batavia/core": "workspace:*"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}

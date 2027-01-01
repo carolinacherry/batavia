@@ -1,0 +1,132 @@
+/* The first-run story and About Batavia: four cards over the same night scene as Welcome. Always dark. */
+/* The fills mix in --foreground where they are declared, so a section with its own light-on-dark colours declares them again. */
+.intro { --fill-quiet: color-mix(in oklab, var(--foreground) 5%, transparent); --fill-selected: color-mix(in oklab, var(--foreground) 8%, transparent); --fill-hover: color-mix(in oklab, var(--foreground) 13%, transparent); --fill-press: color-mix(in oklab, var(--foreground) 17%, transparent); --background: oklch(19% 0 0); --surface: oklch(21.5% 0 0); --surface-raised: oklch(24% 0 0); --surface-muted: oklch(26% 0 0); --foreground: oklch(96% 0 0); --text-secondary: oklch(80% 0 0); --text-muted: oklch(64% 0 0); --border: oklch(29% 0 0);
+  position: relative; isolation: isolate; min-height: 100dvh; color: var(--foreground); color-scheme: dark; }
+.scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, oklch(12% 0 0 / .82) 0%, oklch(12% 0 0 / .35) 45%, oklch(12% 0 0 / .45) 100%); }
+
+.top { position: fixed; top: 0; right: 0; left: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: var(--space-6) clamp(var(--space-5), 5vw, 72px); }
+.mark { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.skip { border: 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.skip:hover { color: var(--foreground); }
+
+.stage { display: flex; min-height: 100dvh; box-sizing: border-box; align-items: flex-end; justify-content: center; padding: 96px var(--space-4) clamp(28px, 7vh, 72px); }
+.card { width: min(560px, 100%); overflow: hidden; border: .5px solid var(--border); border-radius: 10px; background: var(--surface); animation: intro-rise .8s var(--ease-enter) .1s both; }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* Every card in the same cell: the grid is as tall as the tallest, so the frame never resizes between steps. */
+.steps { display: grid; }
+.step { grid-area: 1 / 1; padding: 30px 32px 8px; visibility: hidden; }
+.step[data-current] { visibility: visible; animation: intro-next .5s var(--ease-enter) both; }
+.step[data-dir="back"] { animation-name: intro-back; }
+@keyframes intro-next { from { opacity: 0; transform: translateX(28px); } }
+@keyframes intro-back { from { opacity: 0; transform: translateX(-28px); } }
+
+.title { margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 500; letter-spacing: -.025em; line-height: 1.12; }
+.body { margin: 12px 0 0; color: var(--text-secondary); font-size: var(--text-base); line-height: 1.55; }
+.visual { margin-top: 24px; }
+.box { padding: 18px 20px; border-radius: 10px; background: var(--surface-raised); }
+
+/* Plain rows on the card: a name and what it means, no tiles. */
+.verbs { display: grid; gap: 14px; }
+.verb { display: grid; grid-template-columns: 18px 132px 1fr; gap: 0 12px; align-items: baseline; }
+.verb svg { align-self: start; margin-top: 3px; color: var(--foreground); }
+.verb b { font-weight: 500; }
+.verb span { color: var(--text-muted); font-size: var(--text-sm); }
+
+.rules { display: grid; gap: 14px; }
+.rule { display: flex; align-items: flex-start; gap: 12px; color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.45; }
+.rule svg { flex: none; margin-top: 1px; color: var(--foreground); }
+.sources { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 18px; }
+.source { display: inline-flex; align-items: center; gap: 4px; color: var(--text-secondary); font-size: var(--text-sm); font-weight: 500; text-decoration: none; }
+.source:hover { color: var(--foreground); }
+
+.credits { display: grid; gap: 2px; padding-block: 10px; }
+.credit { display: flex; justify-content: space-between; gap: 16px; margin: 0 -10px; padding: 9px 10px; border-radius: 10px; color: inherit; font-size: var(--text-sm); text-decoration: none; transition: background var(--duration-fast) var(--ease-standard); }
+a.credit:hover { background: var(--surface-muted); }
+.credit b { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+.credit > span { color: var(--text-muted); text-align: right; }
+.out { display: inline-flex; color: var(--text-muted); opacity: 0; transition: opacity var(--duration-fast) var(--ease-standard); }
+a.credit:hover .out, a.credit:focus-visible .out { opacity: 1; }
+.credit b.multi { display: inline; }
+.multi a { color: inherit; text-decoration: none; }
+.multi a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.route { padding: 22px 20px 16px; }
+.path { display: flex; align-items: center; padding: 0 8px; }
+.path i { flex: 1; min-width: 24px; height: 1px; margin: 0 10px; background: oklch(40% 0 0); }
+.path span { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-size: var(--text-sm); white-space: nowrap; }
+.path small { color: var(--text-muted); font-size: 11px; }
+.hop { padding: 7px 12px; border-radius: 8px; background: var(--surface-muted); color: var(--text-secondary); font-weight: 500; }
+.path .home { flex-direction: row; gap: 6px; padding: 10px 14px; border-radius: 8px; background: var(--fill-selected); color: var(--foreground); font-weight: 500; }
+.routeNote { margin: 14px 0 0; color: var(--text-muted); font-size: var(--text-sm); text-align: center; }
+
+.nav { display: flex; align-items: center; gap: 12px; padding: 20px 32px 26px; }
+.dots { display: flex; gap: 6px; margin-right: auto; }
+.dots i { width: 6px; height: 6px; border-radius: 9999px; background: oklch(42% 0 0); transition: width .4s var(--ease-enter), background .4s var(--ease-enter); }
+.dots i[data-on] { width: 20px; background: var(--foreground); }
+.intro a:focus-visible, .intro button:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
+
+@media (max-width: 560px) {
+  .step { padding: 24px 20px 4px; }
+  .nav { padding: 16px 20px 20px; }
+  .title { font-size: 26px; }
+  .verb { grid-template-columns: 18px 1fr; gap: 2px 12px; }
+  .verb span { grid-column: 2; }
+  /* Three boxes don't fit across a phone, so they stack, joined by short vertical lines. */
+  .path { flex-direction: column; align-items: stretch; width: 200px; margin-inline: auto; padding: 0; }
+  .path i { flex: none; align-self: center; width: 1px; min-width: 0; height: 12px; margin: 6px 0; }
+  .path .home { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .card, .step[data-current] { animation: none; } .dots i { transition: none; } }
+
+/* Wide screens: a landscape card, copy left and visual right, so it covers less of the night scene. */
+@media (min-width: 900px) {
+  .card { width: min(1040px, 100%); }
+  .step { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr); grid-template-rows: auto 1fr; grid-template-areas: "title visual" "body visual";
+    column-gap: 44px; align-items: start; padding: 32px 36px 4px; }
+  .title { grid-area: title; font-size: 28px; }
+  .body { grid-area: body; }
+  .visual { grid-area: visual; align-self: center; margin-top: 0; }
+  .nav { padding: 18px 36px 24px; }
+}
+
+/* Flat, as Cloudflare and Resend do it: the visuals sit straight on the card, no panel inside the panel. */
+.box { padding: 0; border-radius: 0; background: none; }
+.route { padding: 6px 0 0; }
+.credits { padding-block: 0; }
+
+
+/* Wide screens: the credits list runs in two columns. The nav keeps its own row across the card, so the main button
+   sits in the bottom right corner on every step. */
+@media (min-width: 900px) {
+  .credits { grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 2px; padding-block: 0; }
+  .credit { flex-direction: column; gap: 0; padding: 6px 10px; }
+  .credit > span { text-align: left; }
+  .route { padding-top: 0; }
+}
+
+/* Shorter again: tighter padding and type, and the card sits closer to the bottom edge. */
+@media (min-width: 900px) {
+  .stage { padding-bottom: clamp(20px, 4vh, 40px); }
+  .step { padding: 22px 28px 4px; column-gap: 40px; }
+  .nav { padding: 16px 28px 20px; }
+  .title { font-size: 26px; }
+  .body { margin-top: 10px; font-size: var(--text-sm); }
+  .credit { padding: 4px 10px; }
+}
+
+
+/* The credit line under the card on the last step. It always takes its space so the card never jumps between steps. */
+.stage { flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; }
+.byline { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 0; color: var(--text-muted); font-size: calc(var(--text-sm) - 1px);
+  opacity: 0; visibility: hidden; transition: opacity .4s var(--ease-enter), visibility 0s .4s; }
+.byline[data-show] { opacity: 1; visibility: visible; transition: opacity .4s var(--ease-enter) .15s, visibility 0s; }
+.byline span { color: oklch(40% 0 0); }
+.byline a { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); text-decoration: none; }
+.byline a:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+.byline svg { width: 13px; height: 13px; color: #ffdd00; }
+
+/* Continue and Get started: the kit primary button, with the arrow easing forward on hover. */
+.begin.begin { border-radius: 8px; background: var(--fill-selected); color: var(--foreground); }
+.next svg { transition: transform var(--duration-fast) var(--ease-standard); }
+.next:hover svg { transform: translateX(2px); }

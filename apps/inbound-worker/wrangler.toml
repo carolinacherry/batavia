@@ -1,0 +1,24 @@
+# Deployed by scripts/setup-cloudflare.mjs, which adds the private route to this Mac (a vpc_services binding named MAC)
+# to a copy of this file. Secrets are set with `wrangler secret put`, never here.
+name = "batavia-inbound"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+# No public workers.dev address: the Worker only handles email and the cron retry.
+workers_dev = false
+
+# Retry anything still in the spool every five minutes.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[r2_buckets]]
+binding = "SPOOL"
+bucket_name = "batavia-spool"
+
+[vars]
+# Only for a Worker deployed by hand without the private route: the Tunnel's public address for ingest,
+# https://ingest.<your domain>/ingest (docs/cloudflare.md). Not secret: every delivery must be signed. Empty here, so a
+# deploy with neither keeps mail in the spool and sends it nowhere.
+INGEST_URL = ""
+
+# INGEST_SECRET is a secret, set from the Keychain:
+#   security find-generic-password -s batavia-ingest -w | npx wrangler secret put INGEST_SECRET

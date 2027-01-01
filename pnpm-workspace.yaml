@@ -1,0 +1,7 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+# Neither build script is needed here, and pnpm warns about each one it skips.
+ignoredBuiltDependencies:
+  - esbuild
+  - workerd

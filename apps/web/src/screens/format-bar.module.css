@@ -1,0 +1,25 @@
+/* The formatting bar: one flat row of quiet controls, no box around it (Arc: compact, ghost buttons, no dividers). */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.tool { display: grid; width: 30px; height: 30px; place-items: center; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text-secondary); cursor: pointer; }
+.tool:hover { background: color-mix(in oklab, var(--foreground) 7%, transparent); color: var(--foreground); }
+.tool:focus-visible { outline: 2px solid var(--foreground); outline-offset: 1px; }
+.gap { width: var(--space-2); }
+/* The kit menu trigger, slimmed to the bar's 30px row. */
+.menu :global(button) { min-height: 30px; height: 30px; padding-inline: 8px; border: 0; border-radius: 6px; background: none; color: var(--text-secondary); font-size: calc(var(--text-sm) - 1px); }
+.menu :global(button):hover { background: color-mix(in oklab, var(--foreground) 7%, transparent); color: var(--foreground); }
+.swatch { display: block; width: 12px; height: 12px; border-radius: 999px; background: var(--foreground); }
+.swatch[data-color="gray"] { background: #5f6368; }
+.swatch[data-color="red"] { background: #d93025; }
+.swatch[data-color="orange"] { background: #e37400; }
+.swatch[data-color="green"] { background: #188038; }
+.swatch[data-color="blue"] { background: #1a73e8; }
+.linkPop.linkPop { width: 300px; padding: var(--space-2); border-radius: 10px; }
+.linkForm { display: flex; gap: var(--space-2); }
+.linkInput { flex: 1; min-width: 0; height: 32px; padding: 0 var(--space-3); border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--foreground); font: inherit; font-size: var(--text-sm); outline: none; }
+.linkInput:focus { border-color: var(--edge-focus); }
+.linkApply { height: 32px; padding: 0 var(--space-3); border: 0; border-radius: 6px; background: var(--fill-selected); color: var(--foreground); font: inherit; font-size: var(--text-sm); font-weight: 500; cursor: pointer; }
+.linkApply:hover:not(:disabled) { background: var(--fill-hover); }
+.linkApply:disabled { opacity: .4; cursor: default; }
+.linkRemove { height: 32px; padding: 0 var(--space-2); border: 0; border-radius: 6px; background: none; color: var(--text-secondary); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.linkRemove:hover { background: color-mix(in oklab, var(--foreground) 7%, transparent); color: var(--foreground); }
+.fontSample { display: block; width: 22px; color: var(--foreground); font-size: 14px; line-height: 1; text-align: center; }

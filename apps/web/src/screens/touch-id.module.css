@@ -1,0 +1,5 @@
+/* Touch ID rows: the detail line wraps, since "Approve only if you added it" must be read in full. */
+.detail { white-space: normal; }
+
+/* Lines up with the device names below it. */
+.switch { padding: 0 var(--space-3) var(--space-2); }

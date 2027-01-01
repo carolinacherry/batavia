@@ -1,0 +1,54 @@
+/* In-app tips. One card at a time, beside its control. Dark: one step lighter than every other surface, so it reads as on top.
+   Light: white like the app's popovers, held off the page by a hairline and a soft shadow. Edges stay quiet in both. */
+.tip {
+  --tip-bg: oklch(100% 0 0);
+  --tip-edge: oklch(89% 0 0);
+  --tip-shadow: 0 16px 36px -10px oklch(20% 0 0 / .22), 0 2px 6px oklch(20% 0 0 / .08);
+  position: fixed; z-index: 90; display: grid; width: 316px; max-width: calc(100vw - 24px); box-sizing: border-box;
+  grid-template-columns: 18px 1fr; column-gap: 11px; padding: 14px 16px 14px 14px; border-radius: 10px;
+  background: var(--tip-bg); box-shadow: 0 0 0 1px var(--tip-edge), var(--tip-shadow); color: var(--foreground);
+  font-family: var(--font-body); outline: none; animation: tip-in .24s cubic-bezier(.2, .9, .3, 1.15) both;
+}
+:global(:root[data-theme="dark"]) .tip {
+  --tip-bg: oklch(30% 0 0);
+  --tip-edge: oklch(38% 0 0);
+  --tip-shadow: 0 18px 40px -8px oklch(0% 0 0 / .6), 0 3px 8px oklch(0% 0 0 / .35);
+}
+@keyframes tip-in { from { opacity: 0; transform: translateY(6px) scale(.97); } }
+.tip[data-placement="right"] { animation-name: tip-in-right; }
+.tip[data-placement="left"] { animation-name: tip-in-left; }
+@keyframes tip-in-right { from { opacity: 0; transform: translateX(-6px) scale(.97); } }
+@keyframes tip-in-left { from { opacity: 0; transform: translateX(6px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .tip { animation: none; } }
+
+/* The arrow: a turned square in the card's colour, with the edge on its two outer sides. */
+.tip[data-placement]::before { content: ""; position: absolute; width: 12px; height: 12px; background: var(--tip-bg); transform: rotate(45deg); }
+.tip[data-placement="right"]::before { left: -6px; top: calc(var(--arrow) - 6px); box-shadow: -1px 1px 0 0 var(--tip-edge); }
+.tip[data-placement="left"]::before { right: -6px; top: calc(var(--arrow) - 6px); box-shadow: 1px -1px 0 0 var(--tip-edge); }
+.tip[data-placement="bottom"]::before { top: -6px; left: calc(var(--arrow) - 6px); box-shadow: -1px -1px 0 0 var(--tip-edge); }
+.tip[data-placement="top"]::before { bottom: -6px; left: calc(var(--arrow) - 6px); box-shadow: 1px 1px 0 0 var(--tip-edge); }
+
+/* On a phone: a card along the bottom, above the safe area, with no arrow. */
+.tip[data-sheet] { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; max-width: none; }
+
+.icon { margin-top: 1px; color: var(--text-secondary); }
+.title { margin: 0; padding-right: 22px; font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: -.005em; }
+.body { margin: 3px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 19px; }
+.body kbd, .body [class*="kbd"] { vertical-align: 1px; }
+.close { position: absolute; top: 10px; right: 10px; display: grid; width: 24px; height: 24px; place-items: center; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text-muted); cursor: pointer; }
+.actions { grid-column: 2; display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.count { margin-right: auto; color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.back { height: 28px; padding: 0 10px; border: 0; border-radius: calc(var(--radius-control) - 2px); background: none; color: var(--text-secondary); font: 500 13px var(--font-body); cursor: pointer; }
+.next { height: 28px; margin-left: auto; padding: 0 12px; border: 0; border-radius: calc(var(--radius-control) - 2px); background: var(--fill-selected); color: var(--foreground); font: 500 13px var(--font-body); cursor: pointer; }
+.count + .next, .back + .next { margin-left: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .close:hover, .back:hover { background: color-mix(in oklab, var(--foreground) 8%, transparent); color: var(--foreground); }
+  .next:hover { background: var(--fill-hover); }
+}
+
+/* What the tip points at: a quiet halo, mixed from the text colour so it works in both themes. */
+.halo { position: fixed; z-index: 89; border-radius: 9px; pointer-events: none;
+  box-shadow: 0 0 0 1px var(--edge-selected), 0 0 0 5px var(--fill-selected);
+  animation: halo-in .2s ease both; }
+@keyframes halo-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .halo { animation: none; } }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><style>
+.f{fill:#d99a06}.w{fill:none;stroke:#d99a06;stroke-width:12;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.f{fill:#f5c23d}.w{stroke:#f5c23d}}
+.r{transform-box:view-box;transform-origin:128px 150px;animation:beam 3.6s ease-in-out infinite}
+.r2{animation-delay:.45s}.r3{animation-delay:.9s}.r4{animation-delay:1.35s}
+@keyframes beam{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
+.still{display:none}
+@media (prefers-reduced-motion:reduce){.r{animation:none}.wave{display:none}.still{display:inline}}
+</style>
+<path class="f" d="M240,154H197.28a70.91,70.91,0,0,0,.72-10,70,70,0,0,0-140,0,70.91,70.91,0,0,0,.72,10H16a6,6,0,0,0,0,12H240a6,6,0,0,0,0-12ZM70,144a58,58,0,1,1,115.13,10H70.87A58.63,58.63,0,0,1,70,144Z"/>
+<path class="f r r1" d="M18.63,93.32a6,6,0,0,1,8.05-2.69l16,8a6,6,0,0,1-5.36,10.74l-16-8A6,6,0,0,1,18.63,93.32Z"/>
+<path class="f r r2" d="M74.63,42.69a6,6,0,0,1,10.74-5.37l8,16a6,6,0,0,1-10.74,5.36Z"/>
+<path class="f r r3" d="M162.63,53.32l8-16a6,6,0,0,1,10.74,5.37l-8,16a6,6,0,1,1-10.74-5.36Z"/>
+<path class="f r r4" d="M210.63,106.68a6,6,0,0,1,2.69-8.05l16-8a6,6,0,1,1,5.36,10.74l-16,8a6,6,0,0,1-8.05-2.69Z"/>
+<path class="w wave" d="M48,200Q68,193 88,200T128,200T168,200T208,200"><animate attributeName="d" dur="3.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M48,200Q68,193 88,200T128,200T168,200T208,200;M48,200Q68,207 88,200T128,200T168,200T208,200;M48,200Q68,193 88,200T128,200T168,200T208,200"/></path>
+<path class="w still" d="M48,200H208"/>
+</svg>

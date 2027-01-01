@@ -1,0 +1,115 @@
+/* First-run setup: one card on a plain dark page. Always dark, like the intro and Welcome around it in the first-run flow. */
+.page {
+  --fill-quiet: color-mix(in oklab, var(--foreground) 5%, transparent); --fill-selected: color-mix(in oklab, var(--foreground) 8%, transparent); --fill-hover: color-mix(in oklab, var(--foreground) 13%, transparent); --fill-press: color-mix(in oklab, var(--foreground) 17%, transparent);
+  --background: oklch(9% 0 0); --surface: oklch(19% 0 0); --surface-muted: oklch(23% 0 0); --foreground: oklch(96% 0 0);
+  --text-secondary: oklch(78% 0 0); --text-muted: oklch(62% 0 0); --border: oklch(27% 0 0); --border-strong: oklch(30% 0 0);
+  /* The app's dark value, set here because this page is dark even when the app's theme is light. */
+  --compose: oklch(35% .055 250);
+  display: flex; min-height: 100dvh; box-sizing: border-box; flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--space-4);
+  /* Anchored to the top, not centred, so a step change never moves the heading or the stepper. */
+  padding: clamp(40px, 12vh, 120px) var(--space-4) var(--space-8); background: var(--background); color: var(--foreground); color-scheme: dark;
+}
+.card { width: min(540px, 100%); overflow: hidden; border: .5px solid var(--border); border-radius: 10px; background: var(--surface); }
+
+.head { display: flex; align-items: flex-start; gap: 16px; padding: 28px 28px 24px; }
+.icon { position: relative; display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 999px; background: var(--surface-muted); color: var(--foreground); }
+.badge { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 16px; height: 16px; border: 2px solid var(--surface); border-radius: 999px; background: oklch(55% 0.12 155); color: white; }
+.title { margin: 2px 0 0; font-family: var(--font-display); font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
+.lede { margin: 4px 0 0; color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.5; }
+
+.stack { display: grid; }
+.stack > * { grid-area: 1 / 1; }
+.stack > :not([data-current]) { visibility: hidden; }
+.body { display: flex; flex-direction: column; gap: 18px; padding: 4px 28px 28px; }
+.actions { display: flex; flex-direction: column; gap: 18px; margin-top: auto; }
+.fields { display: flex; flex-direction: column; gap: 14px; }
+/* Fields are wells, not boxes: no border inside the card, just a darker fill. Hover lifts the fill; only focus draws an edge. */
+.fields input { border-color: transparent; background: oklch(15% 0 0); }
+.fields input:hover:not(:disabled) { border-color: transparent; background: oklch(16.5% 0 0); }
+.fields input:focus-visible { border-color: oklch(45% 0 0); }
+.fields label { color: var(--text-secondary); font-weight: 400; }
+.address { display: flex; align-items: flex-end; gap: 8px; }
+.address > :first-child { flex: 1; }
+.at { padding-bottom: 9px; color: var(--text-muted); font-size: var(--text-sm); }
+/* Full width, flat, one weight, in the sidebar's New email blue: on the dark card a tonal fill read as a divider, not
+   a button. Hover lifts the fill a shade and slides the arrow on; pressing sinks it a pixel. */
+.action { display: flex; width: 100%; height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 0; border-radius: 8px;
+  background: var(--compose); color: var(--foreground); font: inherit; font-size: var(--text-sm); font-weight: 500; letter-spacing: -.005em; cursor: pointer;
+  transition: background-color var(--duration-fast, .15s) ease, transform .1s ease; }
+.action svg { transition: transform .2s var(--ease-standard, ease); }
+@media (hover: hover) and (pointer: fine) { .action:hover { background: color-mix(in oklab, var(--compose) 90%, var(--foreground)); } .action:hover svg { transform: translateX(2px); } }
+.action:active:not(:disabled) { transform: translateY(1px); }
+/* While a step runs, the key stays bright and in place, with a spinner in place of the arrow. It dims only when there is
+   nothing to press yet (an empty field). */
+.action:disabled { cursor: default; }
+.action:disabled:not([aria-busy]) { opacity: .45; }
+@media (hover: hover) and (pointer: fine) { .action:disabled:hover { background: var(--compose); } .action:disabled:hover svg { transform: none; } }
+.action:focus-visible { outline: 1px solid oklch(70% 0 0); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .action, .action svg { transition: none; } }
+.hint { margin: 0; color: var(--text-muted); font-size: var(--text-sm); line-height: 1.45; }
+.inline { padding: 0; border: 0; background: none; color: var(--text-secondary); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.inline:hover { color: var(--foreground); }
+
+/* Plain rows, no lines or filled boxes: the card is the only container. */
+.checks { margin: 0; padding: 0; list-style: none; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 34px; font-size: var(--text-sm); }
+.tick { display: grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: 999px; color: var(--text-muted); }
+.check[data-state="done"] .tick { background: oklch(55% 0.12 155); color: white; }
+.check[data-state="waiting"] .tick { background: var(--surface-muted); }
+/* Rows read as a quiet list: the ticks carry the state, so the names stay grey whether done or not. */
+.label { flex: 1; min-width: 0; color: var(--text-secondary); }
+/* What a row still needs, under its name, in the same quiet grey. */
+.note { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--text-xs, 12px); line-height: 1.45; }
+.check:has(.note) { padding: 6px 0; }
+
+.foot { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 0 28px 22px; color: var(--text-muted); font-size: var(--text-sm); }
+.link { padding: 0; border: 0; background: none; color: var(--text-secondary); font: inherit; text-decoration: none; cursor: pointer; }
+.link:hover { color: var(--foreground); }
+/* The page's own heading, above the stepper and aligned with the card: product name small, the task in plain words. */
+.intro { width: min(540px, 100%); margin-bottom: var(--space-4); }
+.wordmark { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--text-sm); font-weight: 500; }
+.heading { margin: 6px 0 0; font-family: var(--font-display); font-size: 24px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+.sub { margin: 6px 0 0; color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.5; }
+
+/* The stepper: four hairline segments the card's width, each named. Passed steps are bright and reopenable; the current
+   one is bright with its name in full white; the rest stay faint. */
+.steps { width: min(540px, 100%); }
+.steps ol { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.steps button { display: flex; width: 100%; flex-direction: column; gap: 10px; padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--text-xs, 12px); text-align: left; cursor: pointer; }
+.steps button:disabled { cursor: default; }
+.bar { height: 2px; border-radius: 2px; background: var(--border); transition: background-color var(--duration-fast, .15s) ease; }
+.name { display: inline-flex; align-items: center; gap: 5px; }
+.steps [data-state="done"] .bar { background: oklch(70% 0 0); }
+.steps [data-state="done"] button { color: var(--text-secondary); }
+.steps [data-state="done"] button:hover { color: var(--foreground); }
+/* Only the tick is green, the same green as the icon's badge; the name stays grey. */
+.steps [data-done] .name svg { color: oklch(68% 0.12 155); }
+.steps [data-state="current"] .bar { background: var(--foreground); }
+.steps [data-state="current"] button { color: var(--foreground); }
+.steps button:focus-visible { outline: 1px solid oklch(55% 0 0); outline-offset: 4px; border-radius: 2px; }
+
+.spin { animation: setup-spin 1s linear infinite; }
+.subSpin { margin-right: 6px; vertical-align: -2px; }
+@keyframes setup-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+@media (max-width: 560px) {
+  .head { padding: 24px 20px 20px; }
+  .icon { display: none; }
+  .body { padding: 0 20px 20px; }
+  .foot { padding: 0 20px 20px; }
+}
+/* Desktop: the step's words on the left and its work on the right, and less air above, so every step fits a laptop
+   screen without scrolling. The card is as tall as its tallest step, which a single column made taller than the window. */
+@media (min-width: 900px) {
+  .page { padding-top: clamp(24px, 6vh, 72px); gap: var(--space-3); }
+  .intro, .steps, .card { width: min(880px, 100%); }
+  .intro { margin-bottom: var(--space-2); }
+  .card { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+  .head { flex-direction: column; gap: 16px; padding: 28px; }
+  .body { padding: 28px; }
+  .foot { grid-column: 1 / -1; padding: 0 28px 22px; }
+  /* Receive lists about ten checks once Cloudflare is signed in; at 40px a row that alone runs past the window. */
+  .body { gap: 14px; }
+  .check { min-height: 28px; }
+  .check:has(.note) { padding: 6px 0; }
+}

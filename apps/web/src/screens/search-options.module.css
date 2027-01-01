@@ -1,0 +1,20 @@
+/* Mail search across the top of the mail screen, with the options panel that opens under the whole bar. */
+.bar { flex: none; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border-subtle); }
+.row { display: flex; align-items: center; gap: var(--space-2); max-width: 720px; min-width: 0; }
+.row > :first-child { flex: 1; min-width: 0; }
+.trigger { flex: 0 0 auto; }
+.trigger[data-active] { background: var(--surface-muted); color: var(--foreground); }
+/* As wide as the bar, which is wider than the kit's popover allows by default. */
+.panel { --control-height-md: 36px; width: var(--radix-popover-trigger-width); max-width: none; padding: var(--space-4) var(--space-5); }
+/* One field a row, its label on the left, as in Gmail's search options. Every kit field is a label followed by its control. */
+.form { display: grid; gap: var(--space-2); }
+.form > div:not(.actions) { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: var(--space-3); }
+.form > div:not(.actions) > label, .label { margin: 0; color: var(--text-muted); font-size: var(--text-sm); font-weight: 400; }
+.size { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); }
+.dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+/* The kit opens its calendar under the field, which here runs off the window. It opens over the panel, its foot level with the panel's. */
+.dates [role="dialog"] { top: auto; bottom: -98px; }
+/* Inside a row the group's label names the controls for the eye; each control keeps its own for screen readers. */
+.size label, .dates label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.actions { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) 0 0 calc(132px + var(--space-3)); }
+.files { margin-right: auto; }
